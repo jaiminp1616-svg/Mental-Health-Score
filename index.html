@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindScope — Digital Lifestyle & Wellbeing Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="MindScope Home">
+        <span class="brand-icon">
+          <i data-lucide="activity"></i>
+        </span>
+        <span class="brand-name">MindScope</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#assessment" class="nav-link">Assessment</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#assessment" class="btn btn-sm btn-primary nav-cta">Start Assessment</a>
+      </nav>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <i data-lucide="menu" id="menuIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <i data-lucide="sparkles"></i>
+            <span>Machine Learning Assessment Platform</span>
+          </div>
+          <h1 class="hero-title">
+            Understand Your Digital Lifestyle. Explore Your Mental Wellbeing.
+          </h1>
+          <p class="hero-description">
+            MindScope combines behavioral data, academic routines, sleep patterns,
+            and stress indicators with a trained Random Forest regression model to
+            estimate a student's mental health score in seconds.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#assessment" class="btn btn-primary btn-lg">
+              <span>Start Assessment</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#about" class="btn btn-secondary btn-lg">
+              <span>Learn More</span>
+            </a>
+          </div>
+
+          <div class="trust-note">
+            <i data-lucide="shield-check"></i>
+            <span>
+              Educational ML-based assessment only. Inputs are processed locally via
+              FastAPI and are not a medical diagnosis.
+            </span>
+          </div>
+        </div>
+
+        <!-- Abstract Wellness / Data Visualization -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card main-visual-card">
+            <div class="visual-header">
+              <div class="dot-group">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="visual-label">Model Input Pipeline</span>
+            </div>
+            <div class="visual-body">
+              <div class="pulse-ring-wrapper">
+                <svg class="hero-ring" viewBox="0 0 180 180">
+                  <defs>
+                    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0d9488" />
+                      <stop offset="100%" stop-color="#4f46e5" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="90" cy="90" r="74" class="hero-ring-bg" />
+                  <circle cx="90" cy="90" r="74" class="hero-ring-progress" />
+                </svg>
+                <div class="hero-ring-center">
+                  <i data-lucide="brain-circuit"></i>
+                  <span class="hero-ring-caption">Random Forest</span>
+                </div>
+              </div>
+
+              <div class="mini-metrics">
+                <div class="mini-metric">
+                  <span class="mini-metric-icon teal"><i data-lucide="smartphone"></i></span>
+                  <div>
+                    <strong>Digital Habits</strong>
+                    <small>Usage & unlocks</small>
+                  </div>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric-icon indigo"><i data-lucide="moon"></i></span>
+                  <div>
+                    <strong>Rest & Study</strong>
+                    <small>Sleep & academics</small>
+                  </div>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric-icon violet"><i data-lucide="gauge"></i></span>
+                  <div>
+                    <strong>Stress Signal</strong>
+                    <small>Ordinal encoded</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-pill pill-top">
+            <i data-lucide="zap"></i>
+            <span>12 Lifestyle Features</span>
+          </div>
+          <div class="floating-pill pill-bottom">
+            <i data-lucide="server"></i>
+            <span>FastAPI Live Inference</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section class="section assessment-section" id="assessment">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Assessment</span>
+          <h2 class="section-title">Student Wellbeing Evaluation</h2>
+          <p class="section-subtitle">
+            Complete the four short steps below. All values are validated against the
+            backend API schema before submission.
+          </p>
+        </div>
+
+        <div class="assessment-card" id="assessmentCard">
+          <!-- Stepper / Progress Indicator -->
+          <div class="stepper" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="stepperBar">
+            <div class="stepper-track">
+              <div class="stepper-fill" id="stepperFill"></div>
+            </div>
+            <div class="steps-row">
+              <div class="step-item active" data-step="1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Personal</span>
+              </div>
+              <div class="step-item" data-step="2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Digital</span>
+              </div>
+              <div class="step-item" data-step="3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Lifestyle</span>
+              </div>
+              <div class="step-item" data-step="4">
+                <div class="step-circle">4</div>
+                <span class="step-label">Review</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Error Alert -->
+          <div class="alert alert-error hidden" id="apiErrorBanner" role="alert">
+            <i data-lucide="alert-circle"></i>
+            <div>
+              <strong>Prediction Request Failed</strong>
+              <p id="apiErrorText">Unable to reach the FastAPI server at http://127.0.0.1:8000.</p>
+            </div>
+          </div>
+
+          <!-- Multi-Step Form -->
+          <form id="assessmentForm" novalidate>
+            <!-- STEP 1: Personal Information -->
+            <div class="form-step active" data-step="1">
+              <div class="step-heading">
+                <h3>Personal Information</h3>
+                <p>Basic demographic and academic profile details.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="age">Age <span class="required">*</span></label>
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="10"
+                    max="100"
+                    step="1"
+                    value="20"
+                    required
+                    placeholder="e.g., 20"
+                  />
+                  <span class="field-hint">Allowed range: 10 to 100 years.</span>
+                  <span class="field-error" id="err-age"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="gender">Gender <span class="required">*</span></label>
+                  <select id="gender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <span class="field-hint">Matches model training categories.</span>
+                  <span class="field-error" id="err-gender"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="country">Country <span class="required">*</span></label>
+                  <select id="country" name="country" required>
+                    <option value="">Select country</option>
+                    <option value="India" selected>India</option>
+                    <option value="USA">USA</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UK">UK</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="France">France</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-hint">Countries outside the top list are grouped as Other.</span>
+                  <span class="field-error" id="err-country"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="academic_level">Academic Level <span class="required">*</span></label>
+                  <select id="academic_level" name="academic_level" required>
+                    <option value="">Select academic level</option>
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate" selected>Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                  </select>
+                  <span class="field-hint">Current stage of education.</span>
+                  <span class="field-error" id="err-academic_level"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Digital Lifestyle -->
+            <div class="form-step" data-step="2">
+              <div class="step-heading">
+                <h3>Digital Lifestyle</h3>
+                <p>Tell us about your primary social media habits and phone usage.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="most_used_platform">Most Used Social Media Platform <span class="required">*</span></label>
+                  <select id="most_used_platform" name="most_used_platform" required>
+                    <option value="">Select platform</option>
+                    <option value="Instagram" selected>Instagram</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="Twitter">Twitter</option>
+                    <option value="WeChat">WeChat</option>
+                    <option value="LINE">LINE</option>
+                    <option value="KakaoTalk">KakaoTalk</option>
+                    <option value="VKontakte">VKontakte</option>
+                  </select>
+                  <span class="field-hint">The platform you spend the most time on daily.</span>
+                  <span class="field-error" id="err-most_used_platform"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="purpose_of_use">Purpose of Social Media Usage <span class="required">*</span></label>
+                  <select id="purpose_of_use" name="purpose_of_use" required>
+                    <option value="">Select purpose</option>
+                    <option value="Entertainment" selected>Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Networking">Networking</option>
+                    <option value="News">News</option>
+                  </select>
+                  <span class="field-hint">Primary reason you open social media apps.</span>
+                  <span class="field-error" id="err-purpose_of_use"></span>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-with-value">
+                    <label for="avg_daily_usage_hours">Average Daily Usage Hours <span class="required">*</span></label>
+                    <span class="range-value" id="val-avg_daily_usage_hours">5.5 hrs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input
+                      type="range"
+                      id="avg_daily_usage_hours_range"
+                      min="0"
+                      max="24"
+                      step="0.1"
+                      value="5.5"
+                      aria-label="Average Daily Usage Hours slider"
+                    />
+                    <input
+                      type="number"
+                      id="avg_daily_usage_hours"
+                      name="avg_daily_usage_hours"
+                      min="0"
+                      max="24"
+                      step="0.1"
+                      value="5.5"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint">Total hours spent on social media per day (0–24).</span>
+                  <span class="field-error" id="err-avg_daily_usage_hours"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="daily_unlocks">Daily Phone Unlocks <span class="required">*</span></label>
+                  <input
+                    type="number"
+                    id="daily_unlocks"
+                    name="daily_unlocks"
+                    min="0"
+                    step="1"
+                    value="80"
+                    required
+                    placeholder="e.g., 80"
+                  />
+                  <span class="field-hint">Estimated number of times you unlock your phone each day (&ge; 0).</span>
+                  <span class="field-error" id="err-daily_unlocks"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Academic & Physical Lifestyle -->
+            <div class="form-step" data-step="3">
+              <div class="step-heading">
+                <h3>Academic & Physical Lifestyle</h3>
+                <p>Daily balance across study time, physical activity, and sleep.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <div class="label-with-value">
+                    <label for="study_hours">Study Hours (per day) <span class="required">*</span></label>
+                    <span class="range-value" id="val-study_hours">4.0 hrs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input
+                      type="range"
+                      id="study_hours_range"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="4"
+                      aria-label="Study Hours slider"
+                    />
+                    <input
+                      type="number"
+                      id="study_hours"
+                      name="study_hours"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="4"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint">Focused academic study hours per day (0–24).</span>
+                  <span class="field-error" id="err-study_hours"></span>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-with-value">
+                    <label for="physical_activity_hours">Physical Activity Hours <span class="required">*</span></label>
+                    <span class="range-value" id="val-physical_activity_hours">1.0 hrs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input
+                      type="range"
+                      id="physical_activity_hours_range"
+                      min="0"
+                      max="2"
+                      step="0.1"
+                      value="1"
+                      aria-label="Physical Activity Hours slider"
+                    />
+                    <input
+                      type="number"
+                      id="physical_activity_hours"
+                      name="physical_activity_hours"
+                      min="0"
+                      max="2"
+                      step="0.1"
+                      value="1"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint">Daily exercise or active movement (API limit: 0–2 hours).</span>
+                  <span class="field-error" id="err-physical_activity_hours"></span>
+                </div>
+
+                <div class="field-group field-full">
+                  <div class="label-with-value">
+                    <label for="sleep_hours_per_night">Sleep Hours Per Night <span class="required">*</span></label>
+                    <span class="range-value" id="val-sleep_hours_per_night">7.0 hrs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input
+                      type="range"
+                      id="sleep_hours_per_night_range"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="7"
+                      aria-label="Sleep Hours Per Night slider"
+                    />
+                    <input
+                      type="number"
+                      id="sleep_hours_per_night"
+                      name="sleep_hours_per_night"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="7"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint">Average nightly sleep duration (0–24 hours).</span>
+                  <span class="field-error" id="err-sleep_hours_per_night"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Stress & Review -->
+            <div class="form-step" data-step="4">
+              <div class="step-heading">
+                <h3>Stress Level & Review</h3>
+                <p>Select your current stress level and verify all entries before prediction.</p>
+              </div>
+
+              <div class="field-group stress-field">
+                <label>Stress Level <span class="required">*</span></label>
+                <div class="stress-options" role="radiogroup" aria-label="Stress Level">
+                  <label class="stress-card">
+                    <input type="radio" name="stress_level" value="Low" />
+                    <span class="stress-card-body">
+                      <span class="stress-dot low"></span>
+                      <strong>Low</strong>
+                    </span>
+                  </label>
+                  <label class="stress-card">
+                    <input type="radio" name="stress_level" value="Medium" checked />
+                    <span class="stress-card-body">
+                      <span class="stress-dot medium"></span>
+                      <strong>Medium</strong>
+                    </span>
+                  </label>
+                  <label class="stress-card">
+                    <input type="radio" name="stress_level" value="High" />
+                    <span class="stress-card-body">
+                      <span class="stress-dot high"></span>
+                      <strong>High</strong>
+                    </span>
+                  </label>
+                  <label class="stress-card">
+                    <input type="radio" name="stress_level" value="Very High" />
+                    <span class="stress-card-body">
+                      <span class="stress-dot very-high"></span>
+                      <strong>Very High</strong>
+                    </span>
+                  </label>
+                </div>
+                <span class="field-error" id="err-stress_level"></span>
+              </div>
+
+              <div class="review-box">
+                <div class="review-box-header">
+                  <h4><i data-lucide="clipboard-check"></i> Review Your Inputs</h4>
+                  <span class="review-tag">Ready to Submit</span>
+                </div>
+                <div class="review-grid" id="reviewGrid"></div>
+              </div>
+            </div>
+
+            <!-- Form Navigation Buttons -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="prevBtn" disabled>
+                <i data-lucide="arrow-left"></i>
+                <span>Previous</span>
+              </button>
+
+              <button type="button" class="btn btn-primary" id="nextBtn">
+                <span>Next Step</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+
+              <button type="submit" class="btn btn-primary btn-submit hidden" id="submitBtn">
+                <span class="btn-text">Predict Mental Health Score</span>
+                <i data-lucide="sparkles" class="btn-icon"></i>
+                <span class="spinner hidden" id="btnSpinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Prediction Result Dashboard -->
+        <div class="result-card hidden" id="resultCard" aria-live="polite">
+          <div class="result-top">
+            <div class="result-badge">
+              <i data-lucide="check-circle-2"></i>
+              <span>Prediction Complete</span>
+            </div>
+            <h2>Predicted Mental Health Score</h2>
+            <p class="result-disclaimer">
+              This numerical value is generated directly by your trained Machine Learning
+              regression model based on the submitted lifestyle inputs. It is provided for
+              educational and informational purposes only and is <strong>not</strong> a medical diagnosis.
+            </p>
+          </div>
+
+          <div class="result-visual-row">
+            <div class="score-gauge">
+              <svg viewBox="0 0 200 200" class="gauge-svg">
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0d9488" />
+                    <stop offset="100%" stop-color="#4f46e5" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="82" class="gauge-track"></circle>
+                <circle cx="100" cy="100" r="82" class="gauge-fill" id="gaugeFill"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="score-number" id="scoreNumber">0.000</span>
+                <span class="score-label">Model Output</span>
+              </div>
+            </div>
+
+            <div class="result-summary">
+              <h3>Submitted Lifestyle Summary</h3>
+              <div class="summary-grid" id="resultSummaryGrid"></div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="resetBtn">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Take Another Assessment</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About MindScope</span>
+          <h2 class="section-title">How the Platform Works</h2>
+          <p class="section-subtitle">
+            Designed as a transparent, end-to-end Machine Learning web application connecting
+            a modern browser interface to a FastAPI inference service.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <div class="info-icon teal">
+              <i data-lucide="database"></i>
+            </div>
+            <h3>Structured Lifestyle Inputs</h3>
+            <p>
+              The assessment gathers 12 student features spanning demographics, social media
+              platforms, daily screen time, phone unlocks, study hours, physical activity,
+              sleep duration, and stress level.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon indigo">
+              <i data-lucide="cpu"></i>
+            </div>
+            <h3>scikit-learn ML Pipeline</h3>
+            <p>
+              Submitted data is sent via JSON to the FastAPI <code>/predict</code> endpoint,
+              where a trained preprocessing and Random Forest regression pipeline computes the
+              numerical mental health score prediction.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon violet">
+              <i data-lucide="shield-alert"></i>
+            </div>
+            <h3>Educational Disclaimer</h3>
+            <p>
+              MindScope is an educational and informational Machine Learning project. It does
+              not provide medical diagnoses, clinical interpretations, or a substitute for
+              professional mental healthcare.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="brand-icon small"><i data-lucide="activity"></i></span>
+        <span>MindScope</span>
+      </div>
+      <p class="footer-note">
+        Educational ML Portfolio Project &bull; Connected to FastAPI (<code>127.0.0.1:8000</code>)
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
