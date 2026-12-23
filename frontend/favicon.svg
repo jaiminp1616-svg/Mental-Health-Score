@@ -1,0 +1,31 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gradient background -->
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+
+  <!-- Subtle inner border -->
+  <rect x="1" y="1" width="62" height="62" rx="16"
+        fill="none" stroke="#ffffff" stroke-opacity=".2"/>
+
+  <!-- Heartbeat / wellbeing symbol -->
+  <path d="M7 33 H17 L23 22 L31 44 L40 16 L47 33 H57"
+        fill="none"
+        stroke="url(#pulse)"
+        stroke-width="4.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Pulse endpoint -->
+  <circle cx="47" cy="33" r="2.5" fill="#ffffff"/>
+</svg>
